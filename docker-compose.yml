@@ -1,0 +1,42 @@
+version: "3.8"
+
+services:
+  # Mini-Agent API Server
+  mini-agent-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - MINIMAX_API_KEY=${MINIMAX_API_KEY}
+      - MINIMAX_API_BASE=${MINIMAX_API_BASE:-https://api.minimax.io/anthropic}
+    volumes:
+      - ./workspace:/workspace
+      - ./logs:/root/.mini-agent/log
+      - ./mini_agent/config:/app/mini_agent/config
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Open WebUI (Web Interface)
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    ports:
+      - "3000:8080"
+    environment:
+      - OPENAI_API_BASE=http://mini-agent-api:8000/v1
+      - OPENAI_API_KEY=${MINI_AGENT_API_KEY:-sk-mini-agent-dev-test123}
+      - WEBUI_SECRET_KEY=${WEBUI_SECRET_KEY}
+    volumes:
+      - open-webui-data:/app/backend/data
+    depends_on:
+      mini-agent-api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  open-webui-data:

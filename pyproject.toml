@@ -23,11 +23,17 @@ dependencies = [
 
 [project.scripts]
 mini-agent = "mini_agent.cli:main"
+mini-agent-server = "mini_agent.server.__main__:main"
 
 [project.optional-dependencies]
 dev = [
     "pytest>=7.0.0",
     "pytest-asyncio>=0.21.0",
+]
+server = [
+    "fastapi>=0.104.0",
+    "uvicorn[standard]>=0.24.0",
+    "python-multipart>=0.0.6",
 ]
 
 [build-system]
