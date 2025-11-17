@@ -1,0 +1,28 @@
+{
+  "name": "mini-agent-e2b-integration",
+  "version": "1.0.0",
+  "description": "E2B Sandbox integration for programmatically creating and bootstrapping Mini-Agent instances",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "node dist/examples/usage.js"
+  },
+  "keywords": [
+    "e2b",
+    "sandbox",
+    "mini-agent",
+    "llm",
+    "ai-function"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@e2b/code-interpreter": "^1.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.3.3"
+  }
+}
